@@ -6,5 +6,6 @@ var searchData=
   ['power_5fmonoid_3',['power_monoid',['../d2/d47/structpower__monoid.html',1,'']]],
   ['power_5fmonoid_2ehpp_4',['power_monoid.hpp',['../dc/d33/power__monoid_8hpp.html',1,'']]],
   ['prime_5ffactors_5',['prime_factors',['../d8/d31/structsieve.html#ac2539e62e80b47a2a66b7af3b0cf3042',1,'sieve']]],
-  ['primes_6',['primes',['../d8/d31/structsieve.html#ac806e0938f901cdcc624ab17f33084e3',1,'sieve']]]
+  ['primes_6',['primes',['../d8/d31/structsieve.html#ac806e0938f901cdcc624ab17f33084e3',1,'sieve']]],
+  ['programming_20tinkies_20✨_7',['✨ My Own Competitive Programming Tinkies ✨',['../index.html',1,'']]]
 ];

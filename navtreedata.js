@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "Celony's Competitive Programming Collection", "index.html", [
-    [ "✨ My Stash of Templates ✨", "index.html", null ],
+    [ "✨ My Own Competitive Programming Tinkies ✨", "index.html", null ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
@@ -54,5 +54,6 @@ var NAVTREEINDEX =
 "annotated.html"
 ];
 
-var SYNCONMSG = 'click to disable panel synchronisation';
-var SYNCOFFMSG = 'click to enable panel synchronisation';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

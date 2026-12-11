@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['my_20stash_20of_20templates_20✨_0',['✨ My Stash of Templates ✨',['../index.html',1,'']]]
+  ['competitive_20programming_20tinkies_20✨_0',['✨ My Own Competitive Programming Tinkies ✨',['../index.html',1,'']]]
 ];
