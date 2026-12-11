@@ -22,7 +22,7 @@ using namespace std;
 template <typename R, typename... Args> class mo_tree {
   vector<pair<int, int>> q;
   vector<tuple<Args...>> f_args;
-  function<void(int)> add, erase;
+  function<void(int)> add, remove;
   function<R(Args...)> f;
 
 public:
@@ -31,7 +31,7 @@ public:
    */
   mo_tree(function<void(int)> add, function<void(int)> remove,
           function<R(Args...)> f)
-      : add(std::move(add)), erase(std::move(erase)), f(std::move(f)) {}
+      : add(std::move(add)), remove(std::move(remove)), f(std::move(f)) {}
 
   /**
    * @brief Adds a tree path query to be solved offline.
@@ -79,7 +79,7 @@ public:
       if (c & 1)
         add(u);
       else
-        erase(u);
+        remove(u);
     };
     for (int i = 0, cl = 0, cr = -1; i < m; i++) {
       auto [l, r] = q2[ord[i]];
