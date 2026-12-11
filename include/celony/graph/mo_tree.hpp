@@ -44,7 +44,7 @@ public:
    */
   void add_query(int l, int r, const Args &...args) {
     q.push_back({l, r});
-    f_args.push_back(args...);
+    f_args.emplace_back(args...);
   };
 
   /**
