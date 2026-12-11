@@ -94,7 +94,7 @@ public:
       while (cl < l)
         modify(lca.node[cl], --cnt[lca.node[cl]]), ++cl;
       if (a == u)
-        ans[ord[i]] = f();
+        ans[ord[i]] = apply(f, f_args[ord[i]]);
       else {
         modify(a, ++cnt[a]);
         ans[ord[i]] = apply(f, f_args[ord[i]]);
