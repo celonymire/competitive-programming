@@ -27,7 +27,11 @@ template <typename R, typename... Args> class mo_tree {
 
 public:
   /**
-   * @brief Constructs a Mo's algorithm solver for tree paths.
+   * @brief Constructs a Mo's algorithm solver for tree path queries.
+   *
+   * @param add Callback to add a node to the current data.
+   * @param remove Callback to remove a node from the current data.
+   * @param f Returns the answer for a query based on current data.
    */
   mo_tree(function<void(int)> add, function<void(int)> remove,
           function<R(Args...)> f)
@@ -52,15 +56,15 @@ public:
    *
    * Time Complexity: \f$O((N + Q)\sqrt{N})\f$ where Q is the number of queries
    *
-   * @param f Heuristic function that assigns comparable values to queries.
+   * @param h Heuristic function that assigns comparable values to queries.
    *          Queries are processed in increasing order of these values.
    *          For best performance, use Hilbert curve ordering.
    * @param lca The LCA data structure for the tree.
    * @return Vector of answers corresponding to each query in the order they
    * were added.
    */
-  template <typename F>
-  vector<R> solve(F &&f, const lowest_common_ancestor &lca) {
+  template <typename H>
+  vector<R> solve(H &&h, const lowest_common_ancestor &lca) {
     int n = lca.depth.size(), m = q.size();
     vector<pair<int, int>> q2(m);
     for (int i = 0; i < m; i++) {
@@ -69,10 +73,10 @@ public:
         swap(u, v);
       q2[i] = {lca.query(u, v) == u ? lca.start[u] : lca.end[u], lca.start[v]};
     }
-    auto h = f(q2);
+    auto hh = h(q2);
     vector<int> ord(m);
     iota(ord.begin(), ord.end(), 0);
-    sort(ord.begin(), ord.end(), [&](int i, int j) { return h[i] < h[j]; });
+    sort(ord.begin(), ord.end(), [&](int i, int j) { return hh[i] < hh[j]; });
     vector<int> cnt(n);
     vector<R> ans(m);
     auto modify = [&](int u, int c) {
